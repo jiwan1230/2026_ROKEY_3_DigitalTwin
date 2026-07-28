@@ -1,0 +1,16 @@
+{
+  "gripper_mesh": "/home/rokey/Downloads/VGP20_suction_cups_with_plate_half_XYZ.obj",
+  "gripper_mass_kg": 1.1,
+  "tip_local_offset": [
+    0.0,
+    0.0,
+    0.0188
+  ],
+  "grasp_radius_m": 0.0515,
+  "old_reference": {
+    "tip_local_offset_z": 0.121,
+    "grasp_radius_m": 0.1
+  },
+  "mount_gap_m_measured": -0.00014078577416287708,
+  "note": "link_6와 그리퍼 사이 실측 gap(양수면 뜬 것). 42/43번 픽앤플레이스 스크립트에서 DynamicSuctionGripper(tip_local_offset=tuple(range_info['tip_local_offset']), grasp_radius=range_info['grasp_radius_m'])로 그대로 사용."
+}
