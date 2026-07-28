@@ -11,7 +11,14 @@
 
 # 두 PC(MSI1/MSI2) 공통 - 반드시 동일한 값이어야 서로 통신됨
 export ROS_DOMAIN_ID=141
-export ROS_DISCOVERY_SERVER="10.10.0.2:11811"   # MSI2(Discovery Server 실행 PC)의 IP:포트로 수정
+
+# ROS_DISCOVERY_SERVER: 실제 2대(MSI1/MSI2)로 나눠서 쓸 때만 설정한다 - 그리고
+# 반드시 MSI2에서 `fastdds discovery -i 0 -l <MSI2 IP> -p 11811`를 먼저
+# 띄워둬야 한다. 이 값이 설정된 채로 그 Discovery Server가 실제로 안 떠있으면,
+# ROS_DOMAIN_ID가 똑같아도 노드들이 서로를 못 찾는다(실측 확인 - "액션 서버에
+# 연결할 수 없습니다" 에러의 실제 원인이었음). 한 PC에서 혼자 테스트할 때는
+# 아래 줄을 주석 처리해서 기본 멀티캐스트 탐색을 쓰는 게 훨씬 간단하고 안전하다.
+# export ROS_DISCOVERY_SERVER="10.10.0.2:11811"   # MSI2(Discovery Server 실행 PC)의 IP:포트로 수정
 
 # UI PC(MSI1)의 web/backend가 ros2_ws를 찾을 때 쓰는 경로 - 이 리포를 clone한
 # 위치 기준 기본값이 이미 코드에 들어있어(web/backend/robot_bridge.py) 보통은
