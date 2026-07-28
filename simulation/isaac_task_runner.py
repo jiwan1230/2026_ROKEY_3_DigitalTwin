@@ -98,8 +98,16 @@ from isaacsim.core.api.objects import DynamicCuboid
 from isaacsim.core.prims import SingleArticulation, SingleRigidPrim
 from isaacsim.core.utils.rotations import quat_to_euler_angles, euler_angles_to_quat
 from isaacsim.core.utils.types import ArticulationAction
-from isaacsim.core.utils.viewports import set_camera_view
+from isaacsim.core.utils.viewports import set_camera_view as _set_camera_view_impl
 from isaacsim.robot.manipulators.grippers.surface_gripper import SurfaceGripper
+
+
+def set_camera_view(*args, **kwargs):
+    """사용자 요청(2026-07-29) - GUI에서 직접 카메라를 조작하려는데 스크립트
+    곳곳(snapshot() 등)이 태스크 실행 중 뷰포트 시점을 계속 가로채서 무력화한다.
+    원래 구현은 _set_camera_view_impl로 보존해뒀다 - 자동 시점 변경이 다시
+    필요해지면 이 함수 안에서 그걸 호출하도록 되돌리면 된다."""
+    return
 from isaacsim.robot.manipulators.manipulators import SingleManipulator
 
 _THIS_DIR = Path(__file__).resolve().parent
@@ -179,7 +187,10 @@ else:
     TIP_LOCAL_OFFSET = (0.0, 0.0, 0.0188)
 
 STANDOFF_MARGIN = 0.15  # 92번 값 - 트렁크 standoff(STANDOFF_TRUNK) 전용, 아래 CART_STANDOFF_MARGIN과 다른 값이다.
-CART_STANDOFF_MARGIN = 0.10  # 91.cart_pick_holonomic.py와 동일값 - 카트 standoff 전용(같은 이름을 재사용하면 91번 튜닝값이 92번 값으로 조용히 바뀌어버리므로 이름을 분리했다).
+CART_STANDOFF_MARGIN = 0.07  # 사용자 요청(2026-07-29) - 두 번째 박스(Box_Large1) PICK 하강 중
+# 팔이 카트 옆면(rim)에 닿아 발산하는 문제 재현 확인 후, 섀시를 카트에 조금 더 붙여서 하강 시
+# 필요한 수평 리치를 줄이려고 91.cart_pick_holonomic.py 원래값(0.10)에서 3cm 좁혔다. 리프트
+# 높이(LIFT_MIN/LIFT_MAX/PICK_LIFT_H) 쪽은 과거 STAGE3.x 발산 버그 이력이 있어 건드리지 않음.
 WAYPOINT_STEPS = 300
 DOWN_QUAT = euler_angles_to_quat(np.array([0.0, np.pi, 0.0]))
 RELEASE_CLEARANCE_ABOVE_FLOOR = 0.02
@@ -1121,6 +1132,15 @@ PICK_LIFT_H = LIFT_MIN + LIFT_TRAVEL_M  # 91.cart_pick_holonomic.py와 동일값
 m0609_path, m0609_base_link_path, lift_translate_op, lift_scale_op = mount_m0609(stage, LIFT_MIN)
 gripper_body_path = f"{m0609_path}/{GRIPPER_BODY_NAME}"
 ee_path = f"{m0609_path}/{EE_LINK_NAME}"
+
+# 사용자 요청(2026-07-29) - trunk_scan/cart_scan/place 중에만 임시로 켜지던
+# ScanAreaLight류와 달리, 세션 내내(태스크 실행 여부와 무관하게) 켜져 있는
+# 조명. GUI에서 직접 카메라를 돌려보는 동안 카트/로봇 쪽이 항상 밝게 보이도록
+# cart_center_xy 위쪽에 둔다.
+_session_light = UsdLux.SphereLight.Define(stage, "/World/SessionAreaLight")
+_session_light.CreateRadiusAttr(0.4)
+_session_light.CreateIntensityAttr(60000)
+UsdGeom.Xformable(_session_light).AddTranslateOp().Set(Gf.Vec3d(cart_center_xy[0], cart_center_xy[1], 2.5))
 
 # ================= 운반 포락선 측정 (설계 문서 6.2) =================
 # 사용자 지적 - 실제로 입구/천장을 통과해야 하는 건 박스 혼자가 아니라 "박스 + 그리퍼 +
@@ -2986,13 +3006,8 @@ def run_pick_and_place():
             # (TRUNK_ENTRANCE_X+ENTRANCE_CLEAR_MARGIN). 스크린샷에서 이 두 평면이 실제 범퍼/개구부
             # 위치와 얼마나 차이 나는지 눈으로 바로 확인할 수 있다. 충돌 콜리전은 없는 순수 시각 마커.
             def _add_x_marker(name, x, color):
-                marker = UsdGeom.Cube.Define(stage, f"/World/{name}")
-                marker.CreateSizeAttr(1.0)
-                marker.CreateDisplayColorAttr([Gf.Vec3f(*color)])
-                xform = UsdGeom.Xformable(marker)
-                xform.ClearXformOpOrder()
-                xform.AddTranslateOp().Set(Gf.Vec3d(x, 0.0, 0.75))
-                xform.AddScaleOp().Set(Gf.Vec3f(0.003, 0.55, 0.30))
+                """사용자 요청(2026-07-29) - X/Y/Z 정렬 시각화용 마커 큐브를 비활성화."""
+                return
 
             _add_x_marker("EntrancePlane", TRUNK_ENTRANCE_X, (0.0, 1.0, 0.0))
             _add_x_marker("SuccessPlane", TRUNK_ENTRANCE_X + ENTRANCE_CLEAR_MARGIN, (1.0, 1.0, 0.0))
@@ -3460,13 +3475,8 @@ def run_pick_and_place():
                 return box_bottom_z - floor_here
 
             def _add_z_marker(name, x, z, color, half_x=0.15, half_y=0.45, half_z=0.003):
-                marker = UsdGeom.Cube.Define(stage, f"/World/{name}")
-                marker.CreateSizeAttr(1.0)
-                marker.CreateDisplayColorAttr([Gf.Vec3f(*color)])
-                xform = UsdGeom.Xformable(marker)
-                xform.ClearXformOpOrder()
-                xform.AddTranslateOp().Set(Gf.Vec3d(x, 0.0, z))
-                xform.AddScaleOp().Set(Gf.Vec3f(half_x, half_y, half_z))
+                """사용자 요청(2026-07-29) - X/Y/Z 정렬 시각화용 마커 큐브를 비활성화."""
+                return
 
             _stage3_1_front_x0 = _link5_front_x()
             _stage3_1_ceiling_here = CEILING_WORLD_Z
@@ -3813,13 +3823,8 @@ def run_pick_and_place():
                   f"ee목표={np.round(_stage3_3_target_ee, 3)}", flush=True)
 
             def _add_y_marker(name, y, color, half_x=0.45, half_y_thickness=0.003, half_z=0.15):
-                marker = UsdGeom.Cube.Define(stage, f"/World/{name}")
-                marker.CreateSizeAttr(1.0)
-                marker.CreateDisplayColorAttr([Gf.Vec3f(*color)])
-                xform = UsdGeom.Xformable(marker)
-                xform.ClearXformOpOrder()
-                xform.AddTranslateOp().Set(Gf.Vec3d(STAGE3_3_TARGET_X, y, 0.86))
-                xform.AddScaleOp().Set(Gf.Vec3f(half_x, half_y_thickness, half_z))
+                """사용자 요청(2026-07-29) - X/Y/Z 정렬 시각화용 마커 큐브를 비활성화."""
+                return
 
             _add_y_marker("Stage3_3TargetPlane", STAGE3_3_TARGET_Y, (1.0, 1.0, 0.0))
             _add_x_marker("Stage3_3TargetXPlane", STAGE3_3_TARGET_X, (1.0, 1.0, 0.0))
