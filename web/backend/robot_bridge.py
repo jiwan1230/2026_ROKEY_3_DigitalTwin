@@ -45,8 +45,13 @@ def _run_client_subprocess(cmd: str, label: str, timeout_sec: int) -> dict:
     send_placement_plan_client 전부 이 함수를 거친다 - 다들 같은
     (success, message, ...) 계약으로 stdout에 JSON 한 줄을 찍기 때문."""
     try:
+        # -l(로그인 셸)로 띄우면 ~/.bashrc나 /etc/profile이 이 프로세스 환경을
+        # 다시 손댈 수 있다(실측 확인 - 어떤 머신에서는 로그인 셸이 뜨면서
+        # ROS_DISCOVERY_SERVER만 비워버려 액션 서버를 못 찾았다). cmd 자체에
+        # 이미 `source /opt/ros/humble/setup.bash`가 명시돼 있어 로그인 셸이
+        # 필요 없으므로, Flask 프로세스 환경을 그대로 물려받는 non-login 셸로 띄운다.
         proc = subprocess.run(
-            ["bash", "-lc", cmd], capture_output=True, text=True, timeout=timeout_sec + 30)
+            ["bash", "-c", cmd], capture_output=True, text=True, timeout=timeout_sec + 30)
     except subprocess.TimeoutExpired as e:
         raise RuntimeError(f"{label} 서브프로세스 타임아웃: {e}") from e
 
