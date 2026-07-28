@@ -1,0 +1,113 @@
+{
+    "version": "1.0",
+    "file_records": [
+        {
+            "source_url": "/home/rokey/cobot3_ws/isaacpjt/M0609/vgp20_gripper/m0609_vgp20_camera.usd",
+            "source_hash": "a6ff8485ecb6456b5c805dbbd3cb7bf70a145e02",
+            "target_url": "./m0609_vgp20_camera.usd",
+            "target_hash": "221aa8e3693459e2d7d21a24d96d04c6f5008b04"
+        },
+        {
+            "source_url": "/home/rokey/cobot3_ws/isaacpjt/M0609/Collected_m0609_camera/SubUSDs/rsd455.usd",
+            "source_hash": "ce12099dc41eddfe15fab856f81878bd71d88b24",
+            "target_url": "./Collected_m0609_camera/SubUSDs/rsd455.usd",
+            "target_hash": "82285ab0474911b3c2cea959290fc3156f873521"
+        },
+        {
+            "source_url": "/home/rokey/cobot3_ws/isaacpjt/M0609/vgp20_gripper/m0609_vgp20.usd",
+            "source_hash": "aeef7584d79018c4c9bf1b5a9d7836aa6d802fff",
+            "target_url": "./m0609_vgp20.usd",
+            "target_hash": "c48afec4accbd749631a654449648751a743a8b7"
+        },
+        {
+            "source_url": "/home/rokey/cobot3_ws/isaacpjt/M0609/doosan-robot2/urdf/m0609_isaac_sim/m0609_isaac_sim.usd",
+            "source_hash": "61922d735faa3ba6af52ada3a03a9356968dc3d5",
+            "target_url": "./doosan-robot2/urdf/m0609_isaac_sim/m0609_isaac_sim.usd",
+            "target_hash": "ae11c7b0d265233ca2bd5f1052e45ea3eeb28b86"
+        },
+        {
+            "source_url": "/home/rokey/cobot3_ws/isaacpjt/M0609/vgp20_gripper/vgp20_converted.usd",
+            "source_hash": "677568f45177e9c5c0e6ac9d03b92ebf73ccb457",
+            "target_url": "./vgp20_converted.usd",
+            "target_hash": "5eb6ff18613825d1c7e923fa39d5862d2ceea46a"
+        },
+        {
+            "source_url": "/home/rokey/cobot3_ws/isaacpjt/M0609/Collected_m0609_camera/SubUSDs/materials/Aluminum_Anodized.mdl",
+            "source_hash": "0472abf99e15574917284ee712ad6881cebd1046",
+            "target_url": "./Collected_m0609_camera/SubUSDs/materials/Aluminum_Anodized.mdl",
+            "target_hash": "063b55d5f821a04adaa41e8ed75701d19cd3c3e4"
+        },
+        {
+            "source_url": "/home/rokey/cobot3_ws/isaacpjt/M0609/Collected_m0609_camera/SubUSDs/materials/Aluminum_Cast.mdl",
+            "source_hash": "2f111642aa434d06378a34c6eb35f37fde8c7bc9",
+            "target_url": "./Collected_m0609_camera/SubUSDs/materials/Aluminum_Cast.mdl",
+            "target_hash": "7b1824331aabec33be0e8fb77fc9a8c7cd266d7c"
+        },
+        {
+            "source_url": "/home/rokey/cobot3_ws/isaacpjt/M0609/Collected_m0609_camera/SubUSDs/materials/Plastic_ABS.mdl",
+            "source_hash": "58cd1501cb7a4e5ef4b5824296d00e2c1d7def04",
+            "target_url": "./Collected_m0609_camera/SubUSDs/materials/Plastic_ABS.mdl",
+            "target_hash": "fbb04ccb391a65e889d60918b7d84cf3e5a90a48"
+        },
+        {
+            "source_url": "/home/rokey/cobot3_ws/isaacpjt/M0609/doosan-robot2/urdf/m0609_isaac_sim/configuration/m0609_isaac_sim_base.usd",
+            "source_hash": "e1e2019a8819ee95945b20095d6f0c9325291b2b",
+            "target_url": "./doosan-robot2/urdf/m0609_isaac_sim/configuration/m0609_isaac_sim_base.usd",
+            "target_hash": "1b3d195d8774653774c97ab5e85d74fad75d45f4"
+        },
+        {
+            "source_url": "/home/rokey/cobot3_ws/isaacpjt/M0609/doosan-robot2/urdf/m0609_isaac_sim/configuration/m0609_isaac_sim_physics.usd",
+            "source_hash": "71b9f41a949962a36ed65c497def3f003e6c3a93",
+            "target_url": "./doosan-robot2/urdf/m0609_isaac_sim/configuration/m0609_isaac_sim_physics.usd",
+            "target_hash": "e8565817923b5fc7ba03138ff6b5fa9b8ad7fec8"
+        },
+        {
+            "source_url": "/home/rokey/cobot3_ws/isaacpjt/M0609/doosan-robot2/urdf/m0609_isaac_sim/configuration/m0609_isaac_sim_robot.usd",
+            "source_hash": "6560f16dfbba3c0028aef361e8a277fa3db7f30e",
+            "target_url": "./doosan-robot2/urdf/m0609_isaac_sim/configuration/m0609_isaac_sim_robot.usd",
+            "target_hash": "237eada0ca63ecc8820adbdd0fab065dd8ad3b91"
+        },
+        {
+            "source_url": "/home/rokey/cobot3_ws/isaacpjt/M0609/doosan-robot2/urdf/m0609_isaac_sim/configuration/m0609_isaac_sim_sensor.usd",
+            "source_hash": "9cb2ae3b7827d18cbf4f1f436d2c50f1e579d4d6",
+            "target_url": "./doosan-robot2/urdf/m0609_isaac_sim/configuration/m0609_isaac_sim_sensor.usd",
+            "target_hash": "2528c2464fe3b4ac0cd1670aee931736db215e77"
+        },
+        {
+            "source_url": "/home/rokey/cobot3_ws/isaacpjt/M0609/Collected_m0609_camera/SubUSDs/textures/Aluminum_Cast_BaseColor.png",
+            "source_hash": "17a40fbeadf972976ed3a450ef8102feb103483f",
+            "target_url": "./Collected_m0609_camera/SubUSDs/textures/Aluminum_Cast_BaseColor.png",
+            "target_hash": "36d45837edf3865ac5ca20f37839c2b545353d9e"
+        },
+        {
+            "source_url": "/home/rokey/cobot3_ws/isaacpjt/M0609/Collected_m0609_camera/SubUSDs/textures/Aluminum_Anodized_BaseColor.png",
+            "source_hash": "c7944b1d83e2015d455265513f576bb65628418d",
+            "target_url": "./Collected_m0609_camera/SubUSDs/textures/Aluminum_Anodized_BaseColor.png",
+            "target_hash": "9dda2ab89a3bab0b64dd1295ac6288bfe3f81f2d"
+        },
+        {
+            "source_url": "/home/rokey/cobot3_ws/isaacpjt/M0609/Collected_m0609_camera/SubUSDs/textures/Aluminum_Cast_ORM.png",
+            "source_hash": "04040a698d33c53716f20516a44556fa7e050684",
+            "target_url": "./Collected_m0609_camera/SubUSDs/textures/Aluminum_Cast_ORM.png",
+            "target_hash": "1b3e3720e29075114179b7d8084f75bde712a999"
+        },
+        {
+            "source_url": "/home/rokey/cobot3_ws/isaacpjt/M0609/Collected_m0609_camera/SubUSDs/textures/Aluminum_Anodized_ORM.png",
+            "source_hash": "582cbaefddaabbebfe2e4cb7e3c9a6441f33b36e",
+            "target_url": "./Collected_m0609_camera/SubUSDs/textures/Aluminum_Anodized_ORM.png",
+            "target_hash": "489f6d67b17fed20d43c17a7d95b643de03faf63"
+        },
+        {
+            "source_url": "/home/rokey/cobot3_ws/isaacpjt/M0609/Collected_m0609_camera/SubUSDs/textures/Aluminum_Cast_N.png",
+            "source_hash": "f54e9f1ae2d386c14d6141e2038c89cbbe7ceaf4",
+            "target_url": "./Collected_m0609_camera/SubUSDs/textures/Aluminum_Cast_N.png",
+            "target_hash": "5dae0e6ef922c846d980c7d0221f734accc6fc58"
+        },
+        {
+            "source_url": "/home/rokey/cobot3_ws/isaacpjt/M0609/Collected_m0609_camera/SubUSDs/textures/Aluminum_Anodized_Normal.png",
+            "source_hash": "53e126d42426907244dcaf405b1469f1f175fdb0",
+            "target_url": "./Collected_m0609_camera/SubUSDs/textures/Aluminum_Anodized_Normal.png",
+            "target_hash": "8b9bdb16fb9ccb65f8b2fb933411bd07470fb206"
+        }
+    ]
+}

@@ -1,0 +1,29 @@
+# colcon 빌드 산출물
+build/
+install/
+log/
+
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# 에디터
+.vscode/
+
+# 스캔/시뮬레이션 실행 결과 - 매 실행마다 재생성되는 산출물, 추적할 필요 없음
+simulation/results/
+simulation/perception/.venv/
+simulation/perception/scan_cache/
+simulation/perception/base_to_camera_transform.json
+simulation/algorism/local_test_data/pending_tasks/
+simulation/algorism/local_test_data/_gui_output/
+
+# 웹 백엔드/프론트엔드 (하위 .gitignore로도 커버되지만 루트에서도 명시)
+web/backend/venv/
+web/backend/received_scans/
+web/frontend/node_modules/
+web/frontend/dist/
+
+# .env(로컬 설정, 비밀값 아님이라도 머신별로 다름)
+.env
+.env.local

@@ -1,0 +1,8 @@
+venv/
+received_scans/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
