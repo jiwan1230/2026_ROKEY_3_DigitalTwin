@@ -106,7 +106,7 @@ _THIS_DIR = Path(__file__).resolve().parent
 OUT_DIR = _THIS_DIR / "results" / "holonomic_base"
 OUT_DIR.mkdir(parents=True, exist_ok=True)
 
-M0609_DIR = _THIS_DIR.parent / "M0609"
+M0609_DIR = _THIS_DIR.parent / "robot"
 RMPFLOW_DIR = str(M0609_DIR / "rmpflow")
 if RMPFLOW_DIR not in sys.path:
     sys.path.insert(0, RMPFLOW_DIR)
