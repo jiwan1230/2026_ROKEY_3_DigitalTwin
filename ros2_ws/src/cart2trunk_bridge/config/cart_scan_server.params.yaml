@@ -12,8 +12,8 @@
 # Small(0.07x0.08m)이 조용히 누락된다(memory: project_perception_env_vars.md).
 cart_scan_action_server:
   ros__parameters:
-    cart2trunk_dir: "/home/rokey/cart2trunk_deploy/simulation"
-    perception_venv_python: "/home/rokey/cart2trunk_deploy/simulation/perception/.venv/bin/python3"
+    cart2trunk_dir: "/home/rokey/cobot3_ws/isaacpjt/Cart2Trunk"
+    perception_venv_python: "/home/rokey/cobot3_ws/isaacpjt/Cart2Trunk/perception/.venv/bin/python3"
     chunk_size_bytes: 32768
     subprocess_timeout_sec: 900
     isaac_phase_timeout_sec: 600
