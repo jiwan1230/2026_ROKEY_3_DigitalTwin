@@ -4,4 +4,4 @@
 # 실제 배포 시 각 머신에서 cart2trunk_dir을 그 머신에 맞게 고쳐서 사용한다.
 send_placement_plan_service:
   ros__parameters:
-    cart2trunk_dir: "/home/rokey/cobot3_ws/isaacpjt/Cart2Trunk"
+    cart2trunk_dir: "/home/rokey/cart2trunk_deploy/simulation"

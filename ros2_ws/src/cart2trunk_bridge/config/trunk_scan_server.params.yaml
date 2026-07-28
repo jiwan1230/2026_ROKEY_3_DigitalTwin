@@ -10,7 +10,7 @@
 # 상단 docstring 참고) 필요 없어졌다.
 trunk_scan_action_server:
   ros__parameters:
-    cart2trunk_dir: "/home/rokey/cobot3_ws/isaacpjt/Cart2Trunk"
+    cart2trunk_dir: "/home/rokey/cart2trunk_deploy/simulation"
     chunk_size_bytes: 32768
     subprocess_timeout_sec: 600
     isaac_phase_timeout_sec: 900
