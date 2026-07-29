@@ -42,6 +42,7 @@ git clone <이 리포 URL> ~/cart2trunk_deploy
 cd ~/cart2trunk_deploy
 bash scripts/setup_paths.sh          # 하드코딩된 경로를 이 clone 위치로 일괄 치환
 
+source /opt/ros/humble/setup.bash    # 매 새 셸마다 필요(~/.bashrc에 넣어두면 편함) - 안 하면 rosdep/colcon이 "ROS_DISTRO is not set"으로 실패함
 cd ros2_ws
 rosdep install --from-paths src --ignore-src -r -y
 colcon build --symlink-install
@@ -61,6 +62,7 @@ git clone <이 리포 URL> ~/cart2trunk_deploy
 cd ~/cart2trunk_deploy
 bash scripts/setup_paths.sh
 
+source /opt/ros/humble/setup.bash    # 매 새 셸마다 필요(~/.bashrc에 넣어두면 편함) - 안 하면 rosdep/colcon이 "ROS_DISTRO is not set"으로 실패함
 # ros2 CLI로 액션 클라이언트를 subprocess 호출하므로 이쪽에도 colcon build 필요
 cd ros2_ws
 rosdep install --from-paths src --ignore-src -r -y
@@ -183,6 +185,8 @@ npm install
 ```
 
 **`setup_paths.sh` 실행 후에도 남은 경로가 있다는 경고가 뜰 때**: `.collect.mapping.json`(Omniverse Collect 기능이 남긴 출처 기록용 메타데이터) 관련이면 무시해도 된다 - Isaac Sim이 로딩 시점에 읽지 않는 파일이다. 그 외 파일이 걸리면 실제로 확인이 필요하다.
+
+**`web/frontend`에서 `npm install` 시 `npm warn allow-scripts ...`가 뜰 때**: 무시해도 된다 - npm 11부터 생긴 보안 경고일 뿐, 기본값(`strict-allow-scripts=false`)에서는 install 스크립트(esbuild의 postinstall 등)가 그대로 실행되고 빌드에도 지장 없다(실측 확인: `npm install`이 정상 종료되고 `esbuild`/`vite` 모두 정상 동작). 경고를 없애고 싶으면 `npm approve-scripts --allow-scripts-pending`으로 승인 목록에 추가하면 된다. 같이 뜨는 `X vulnerabilities` 감사 결과, deprecated 패키지 경고도 현재로선 무시해도 되는 수준이다.
 
 ## 참고
 
